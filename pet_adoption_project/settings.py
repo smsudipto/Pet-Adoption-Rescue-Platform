@@ -1,4 +1,3 @@
-```python
 """
 Django settings for pet_adoption_project project.
 """
@@ -9,10 +8,11 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# SECURITY
+# SECURITY SETTINGS
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
-    'django-insecure-development-only-change-this-key'
+    'django-insecure-local-development-key-only'
 )
 
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
@@ -22,13 +22,22 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
 ]
 
-render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+RENDER_EXTERNAL_HOSTNAME = os.environ.get(
+    'RENDER_EXTERNAL_HOSTNAME'
+)
 
-if render_host:
-    ALLOWED_HOSTS.append(render_host)
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+CSRF_TRUSTED_ORIGINS = []
+
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    )
 
 
-# Application definition
+# APPLICATION DEFINITION
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -49,7 +58,7 @@ INSTALLED_APPS = [
 ]
 
 
-# Middleware
+# MIDDLEWARE
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -64,6 +73,9 @@ MIDDLEWARE = [
 
 
 ROOT_URLCONF = 'pet_adoption_project.urls'
+
+
+# TEMPLATES
 
 TEMPLATES = [
     {
@@ -80,10 +92,11 @@ TEMPLATES = [
     },
 ]
 
+
 WSGI_APPLICATION = 'pet_adoption_project.wsgi.application'
 
 
-# Database (SQLite)
+# DATABASE - SQLITE3
 
 DATABASES = {
     'default': {
@@ -93,7 +106,7 @@ DATABASES = {
 }
 
 
-# Password validation
+# PASSWORD VALIDATION
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -111,7 +124,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
+# INTERNATIONALIZATION
 
 LANGUAGE_CODE = 'en-us'
 
@@ -122,14 +135,14 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files
+# STATIC FILES
 
 STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# WhiteNoise static files storage
+# WHITENOISE CONFIGURATION
 
 STORAGES = {
     'default': {
@@ -141,12 +154,12 @@ STORAGES = {
 }
 
 
-# Email
+# EMAIL CONFIGURATION
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
-# Django REST Framework
+# DJANGO REST FRAMEWORK
 
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
@@ -158,7 +171,6 @@ REST_FRAMEWORK = {
 }
 
 
-# Default primary key field type
+# DEFAULT PRIMARY KEY
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-```
